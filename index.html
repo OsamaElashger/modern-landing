@@ -1,89 +1,285 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b16">
-  <meta name="description" content="مدار، مساحة عمل ذكية تجمع مشاريع فريقك وأفكارهم في مكان واحد.">
-  <title>مدار — مساحة عمل لكل أفكارك</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <header class="header">
-    <div class="nav-wrap">
-      <a class="brand" href="#home" aria-label="مدار، الرئيسية"><img src="assets/mark.svg" alt=""><span>مدار</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">القائمة <span>☰</span></button>
-      <nav id="navigation" aria-label="التنقل الرئيسي">
-        <a href="#features">المزايا</a><a href="#workflow">كيف يعمل</a><a href="#plans">الباقات</a>
-      </nav>
-      <button class="nav-cta" data-open>ابدأ الآن <span aria-hidden="true">↖</span></button>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner wrap">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span> مساحة العمل الذكية <span class="divider"></span> <span dir="ltr">Madar 1.0</span></div>
-          <h1>كل أفكار فريقك<br><span>في مدار واحد.</span></h1>
-          <p class="lead">من أول فكرة إلى آخر تسليم، اجمع مشاريعك وفريقك وتقاريرك في مساحة عمل واحدة مصممة للإنجاز.</p>
-          <div class="actions">
-            <button class="primary" data-open>ابدأ تجربتك المجانية <span aria-hidden="true">↖</span></button>
-            <a class="secondary" href="#workflow"><span class="play" aria-hidden="true">▶</span> اكتشف كيف يعمل</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b16" />
+    <meta
+      name="description"
+      content="مدار، مساحة عمل ذكية تجمع مشاريع فريقك وأفكارهم في مكان واحد."
+    />
+    <title>مدار — مساحة عمل لكل أفكارك</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="nav-wrap">
+        <a class="brand" href="#home" aria-label="مدار، الرئيسية">
+          <img src="assets/mark.svg" alt="" />
+          <span>مدار</span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+          القائمة
+          <span>☰</span>
+        </button>
+        <nav id="navigation" aria-label="التنقل الرئيسي">
+          <a href="#features">المزايا</a>
+          <a href="#workflow">كيف يعمل</a>
+          <a href="#plans">الباقات</a>
+        </nav>
+        <button class="nav-cta" data-open>
+          ابدأ الآن
+          <span aria-hidden="true">↖</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-inner wrap">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="status-dot"></span>
+              مساحة العمل الذكية
+              <span class="divider"></span>
+              <span dir="ltr">Madar 1.0</span>
+            </div>
+            <h1>
+              كل أفكار فريقك
+              <br />
+              <span>في مدار واحد.</span>
+            </h1>
+            <p class="lead">
+              من أول فكرة إلى آخر تسليم، اجمع مشاريعك وفريقك وتقاريرك في مساحة عمل واحدة مصممة
+              للإنجاز.
+            </p>
+            <div class="actions">
+              <button class="primary" data-open>
+                ابدأ تجربتك المجانية
+                <span aria-hidden="true">↖</span>
+              </button>
+              <a class="secondary" href="#workflow">
+                <span class="play" aria-hidden="true">▶</span>
+                اكتشف كيف يعمل
+              </a>
+            </div>
+            <div class="hero-note">
+              <span class="check">✓</span>
+              تجربة لمدة ١٤ يوماً
+              <span class="note-sep">·</span>
+              بدون بطاقة ائتمان
+            </div>
           </div>
-          <div class="hero-note"><span class="check">✓</span> تجربة لمدة ١٤ يوماً <span class="note-sep">·</span> بدون بطاقة ائتمان</div>
-        </div>
-        <div class="visual" aria-label="معاينة توضيحية للوحة تحكم مدار">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="dash" dir="ltr">
-            <div class="dash-top"><div class="window-dots"><i></i><i></i><i></i></div><span>madar / workspace</span><div class="dash-avatar">M</div></div>
-            <div class="dash-body">
-              <aside class="dash-side" aria-hidden="true"><img src="assets/mark.svg" alt=""><span class="side-active">▦</span><span>▤</span><span>◷</span><span>⚙</span></aside>
-              <div class="dash-main" dir="rtl">
-                <div class="dash-heading"><div><small>مساحة العمل</small><strong>نظرة عامة</strong></div><span class="dash-period">هذا الأسبوع⌄</span></div>
-                <div class="metrics"><div><small>المشاريع النشطة</small><b>24</b></div><div><small>المهام المكتملة</small><b>186</b></div></div>
-                <div class="chart-box"><div class="chart-label">نشاط الفريق <span>↗ 18%</span></div>
-                  <svg viewBox="0 0 330 100" preserveAspectRatio="none" aria-hidden="true">
-                    <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a78bfa" stop-opacity=".42"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient></defs>
-                    <path d="M0 20H330 M0 50H330 M0 80H330" stroke="#ffffff" stroke-opacity=".08" stroke-dasharray="4 5"/>
-                    <path d="M0 83 C20 83 26 60 45 64 S68 75 86 56 S111 61 128 48 S151 59 170 43 S191 49 207 35 S226 40 247 25 S270 31 286 16 S313 22 330 6 L330 100 L0 100Z" fill="url(#area)"/>
-                    <path d="M0 83 C20 83 26 60 45 64 S68 75 86 56 S111 61 128 48 S151 59 170 43 S191 49 207 35 S226 40 247 25 S270 31 286 16 S313 22 330 6" fill="none" stroke="#b39aff" stroke-width="3" stroke-linecap="round"/>
-                  </svg>
+          <div class="visual" aria-label="معاينة توضيحية للوحة تحكم مدار">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="dash" dir="ltr">
+              <div class="dash-top">
+                <div class="window-dots">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <span>madar / workspace</span>
+                <div class="dash-avatar">M</div>
+              </div>
+              <div class="dash-body">
+                <aside class="dash-side" aria-hidden="true">
+                  <img src="assets/mark.svg" alt="" />
+                  <span class="side-active">▦</span>
+                  <span>▤</span>
+                  <span>◷</span>
+                  <span>⚙</span>
+                </aside>
+                <div class="dash-main" dir="rtl">
+                  <div class="dash-heading">
+                    <div>
+                      <small>مساحة العمل</small>
+                      <strong>نظرة عامة</strong>
+                    </div>
+                    <span class="dash-period">هذا الأسبوع⌄</span>
+                  </div>
+                  <div class="metrics">
+                    <div>
+                      <small>المشاريع النشطة</small>
+                      <b>24</b>
+                    </div>
+                    <div>
+                      <small>المهام المكتملة</small>
+                      <b>186</b>
+                    </div>
+                  </div>
+                  <div class="chart-box">
+                    <div class="chart-label">
+                      نشاط الفريق
+                      <span>↗ 18%</span>
+                    </div>
+                    <svg viewBox="0 0 330 100" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                          <stop stop-color="#a78bfa" stop-opacity=".42" />
+                          <stop offset="1" stop-color="#a78bfa" stop-opacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0 20H330 M0 50H330 M0 80H330"
+                        stroke="#ffffff"
+                        stroke-opacity=".08"
+                        stroke-dasharray="4 5"
+                      />
+                      <path
+                        d="M0 83 C20 83 26 60 45 64 S68 75 86 56 S111 61 128 48 S151 59 170 43 S191 49 207 35 S226 40 247 25 S270 31 286 16 S313 22 330 6 L330 100 L0 100Z"
+                        fill="url(#area)"
+                      />
+                      <path
+                        d="M0 83 C20 83 26 60 45 64 S68 75 86 56 S111 61 128 48 S151 59 170 43 S191 49 207 35 S226 40 247 25 S270 31 286 16 S313 22 330 6"
+                        fill="none"
+                        stroke="#b39aff"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
                 </div>
               </div>
             </div>
+            <div class="float-card">
+              <span class="float-icon">✓</span>
+              <div>
+                <b>تم إنجاز مهمة</b>
+                <small>قبل لحظات</small>
+              </div>
+            </div>
+            <div class="float-spark" aria-hidden="true">✦</div>
           </div>
-          <div class="float-card"><span class="float-icon">✓</span><div><b>تم إنجاز مهمة</b><small>قبل لحظات</small></div></div>
-          <div class="float-spark" aria-hidden="true">✦</div>
         </div>
-      </div>
-    </section>
-    <section class="strip" aria-label="مكونات مساحة العمل"><div class="wrap strip-inner"><span>مصمم لفرق العمل الحديثة</span><b>◈ &nbsp; المشاريع</b><b>▦ &nbsp; المهام</b><b>◷ &nbsp; التقارير</b><b>◎ &nbsp; التعاون</b></div></section>
-    <section class="section wrap" id="features">
-      <div class="section-head"><span class="kicker">01 / المزايا</span><h2>أدوات تعمل بتناغم</h2><p>كل ما يحتاجه فريقك لتنظيم العمل ومتابعة التقدم بوضوح.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><span class="feature-icon">▦</span><h3>إدارة المشاريع</h3><p>نظّم المهام والمواعيد والمسؤوليات في لوحات واضحة وسهلة المتابعة.</p></article>
-        <article class="feature"><span class="feature-icon">◈</span><h3>تقارير فورية</h3><p>تابع مؤشرات الأداء عبر رسوم بيانية تساعدك على اتخاذ قرارات أفضل.</p></article>
-        <article class="feature"><span class="feature-icon">◎</span><h3>تعاون الفريق</h3><p>اجمع النقاشات والتحديثات في مكان واحد ليبقى الجميع على اطلاع.</p></article>
-      </div>
-    </section>
-    <section class="section wrap" id="workflow">
-      <div class="section-head"><span class="kicker">02 / طريقة العمل</span><h2>من البداية إلى الإنجاز</h2><p>جرّب خطوات العمل من خلال المعاينة التفاعلية.</p></div>
-      <div class="workflow"><div class="step-tabs" role="tablist" aria-label="خطوات العمل">
-        <button role="tab" id="tab-0" aria-selected="true" aria-controls="step-panel" data-step="0">١ · أنشئ مساحة</button>
-        <button role="tab" id="tab-1" aria-selected="false" aria-controls="step-panel" data-step="1">٢ · نظّم المهام</button>
-        <button role="tab" id="tab-2" aria-selected="false" aria-controls="step-panel" data-step="2">٣ · تابع النتائج</button>
-      </div><div id="step-panel" class="step-panel" role="tabpanel" aria-labelledby="tab-0"><h3>ابدأ بمساحة لفريقك</h3><p>أنشئ مساحة عمل باسم فريقك واجمع أعضاءه في مكان واحد.</p></div></div>
-    </section>
-    <section class="section wrap" id="plans">
-      <div class="section-head"><span class="kicker">03 / الباقات</span><h2>اختر ما يناسب فريقك</h2><p>باقات توضيحية لمنتج مدار.</p></div>
-      <div class="plans"><article class="plan"><h3>بداية</h3><p>لفرق صغيرة تبدأ رحلتها.</p><strong>مجاناً</strong><button class="secondary" data-open data-plan="بداية">اختر بداية</button></article>
-      <article class="plan featured"><span class="kicker">الأكثر اختياراً</span><h3>احترافية</h3><p>للفرق التي تحتاج تقارير وأدوات أوسع.</p><strong>٢٩ $ <small>/ شهر</small></strong><button class="primary" data-open data-plan="احترافية">اختر احترافية</button></article></div>
-    </section>
-  </main>
-  <footer class="wrap footer"><a class="brand" href="#home"><img src="assets/mark.svg" alt=""><span>مدار</span></a><span>© <span id="year"></span> مدار</span><a href="#home">العودة للأعلى ↑</a></footer>
-  <dialog id="signup"><form id="signup-form"><button type="button" class="close" aria-label="إغلاق">×</button><span class="kicker">تجربة مدار</span><h2>ابدأ مساحة عملك</h2><p>هذه معاينة محلية. لن تُرسل بياناتك إلى خادم.</p><label for="email">البريد الإلكتروني</label><input id="email" type="email" required placeholder="name@example.com" dir="ltr"><button class="primary" type="submit">تأكيد التجربة</button><p id="form-result" role="status"></p></form></dialog>
-</body>
+      </section>
+      <section class="strip" aria-label="مكونات مساحة العمل">
+        <div class="wrap strip-inner">
+          <span>مصمم لفرق العمل الحديثة</span>
+          <b>◈ &nbsp; المشاريع</b>
+          <b>▦ &nbsp; المهام</b>
+          <b>◷ &nbsp; التقارير</b>
+          <b>◎ &nbsp; التعاون</b>
+        </div>
+      </section>
+      <section class="section wrap" id="features">
+        <div class="section-head">
+          <span class="kicker">01 / المزايا</span>
+          <h2>أدوات تعمل بتناغم</h2>
+          <p>كل ما يحتاجه فريقك لتنظيم العمل ومتابعة التقدم بوضوح.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon">▦</span>
+            <h3>إدارة المشاريع</h3>
+            <p>نظّم المهام والمواعيد والمسؤوليات في لوحات واضحة وسهلة المتابعة.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon">◈</span>
+            <h3>تقارير فورية</h3>
+            <p>تابع مؤشرات الأداء عبر رسوم بيانية تساعدك على اتخاذ قرارات أفضل.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon">◎</span>
+            <h3>تعاون الفريق</h3>
+            <p>اجمع النقاشات والتحديثات في مكان واحد ليبقى الجميع على اطلاع.</p>
+          </article>
+        </div>
+      </section>
+      <section class="section wrap" id="workflow">
+        <div class="section-head">
+          <span class="kicker">02 / طريقة العمل</span>
+          <h2>من البداية إلى الإنجاز</h2>
+          <p>جرّب خطوات العمل من خلال المعاينة التفاعلية.</p>
+        </div>
+        <div class="workflow">
+          <div class="step-tabs" role="tablist" aria-label="خطوات العمل">
+            <button
+              role="tab"
+              id="tab-0"
+              aria-selected="true"
+              aria-controls="step-panel"
+              data-step="0"
+            >
+              ١ · أنشئ مساحة
+            </button>
+            <button
+              role="tab"
+              id="tab-1"
+              aria-selected="false"
+              aria-controls="step-panel"
+              data-step="1"
+            >
+              ٢ · نظّم المهام
+            </button>
+            <button
+              role="tab"
+              id="tab-2"
+              aria-selected="false"
+              aria-controls="step-panel"
+              data-step="2"
+            >
+              ٣ · تابع النتائج
+            </button>
+          </div>
+          <div id="step-panel" class="step-panel" role="tabpanel" aria-labelledby="tab-0">
+            <h3>ابدأ بمساحة لفريقك</h3>
+            <p>أنشئ مساحة عمل باسم فريقك واجمع أعضاءه في مكان واحد.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="plans">
+        <div class="section-head">
+          <span class="kicker">03 / الباقات</span>
+          <h2>اختر ما يناسب فريقك</h2>
+          <p>باقات توضيحية لمنتج مدار.</p>
+        </div>
+        <div class="plans">
+          <article class="plan">
+            <h3>بداية</h3>
+            <p>لفرق صغيرة تبدأ رحلتها.</p>
+            <strong>مجاناً</strong>
+            <button class="secondary" data-open data-plan="بداية">اختر بداية</button>
+          </article>
+          <article class="plan featured">
+            <span class="kicker">الأكثر اختياراً</span>
+            <h3>احترافية</h3>
+            <p>للفرق التي تحتاج تقارير وأدوات أوسع.</p>
+            <strong>
+              ٢٩ $
+              <small>/ شهر</small>
+            </strong>
+            <button class="primary" data-open data-plan="احترافية">اختر احترافية</button>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="#home">
+        <img src="assets/mark.svg" alt="" />
+        <span>مدار</span>
+      </a>
+      <span>
+        ©
+        <span id="year"></span>
+        مدار
+      </span>
+      <a href="#home">العودة للأعلى ↑</a>
+    </footer>
+    <dialog id="signup">
+      <form id="signup-form">
+        <button type="button" class="close" aria-label="إغلاق">×</button>
+        <span class="kicker">تجربة مدار</span>
+        <h2>ابدأ مساحة عملك</h2>
+        <p>هذه معاينة محلية. لن تُرسل بياناتك إلى خادم.</p>
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" required placeholder="name@example.com" dir="ltr" />
+        <button class="primary" type="submit">تأكيد التجربة</button>
+        <p id="form-result" role="status"></p>
+      </form>
+    </dialog>
+  </body>
 </html>

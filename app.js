@@ -5,7 +5,7 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', String(open));
   navigation.classList.toggle('is-open', open);
 });
-navigation.addEventListener('click', event => {
+navigation.addEventListener('click', (event) => {
   if (event.target.closest('a')) {
     menu.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('is-open');
@@ -34,11 +34,18 @@ function selectStep(index) {
 tabs.forEach((tab, index) => {
   tab.tabIndex = index === 0 ? 0 : -1;
   tab.addEventListener('click', () => selectStep(index));
-  tab.addEventListener('keydown', event => {
+  tab.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
-      (index + (event.key === 'ArrowLeft' ? 1 : -1) + tabs.length) % tabs.length;
+    let next;
+    if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = tabs.length - 1;
+    } else {
+      const direction = event.key === 'ArrowLeft' ? 1 : -1;
+      next = (index + direction + tabs.length) % tabs.length;
+    }
     selectStep(next);
     tabs[next].focus();
   });
@@ -48,7 +55,7 @@ const dialog = document.querySelector('#signup');
 const form = document.querySelector('#signup-form');
 const result = document.querySelector('#form-result');
 let selectedPlan = '';
-document.querySelectorAll('[data-open]').forEach(button => {
+document.querySelectorAll('[data-open]').forEach((button) => {
   button.addEventListener('click', () => {
     selectedPlan = button.dataset.plan || '';
     form.reset();
@@ -57,11 +64,13 @@ document.querySelectorAll('[data-open]').forEach(button => {
   });
 });
 document.querySelector('.close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
+dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
-form.addEventListener('submit', event => {
+form.addEventListener('submit', (event) => {
   event.preventDefault();
-  result.textContent = selectedPlan ? 'اكتملت معاينة باقة ' + selectedPlan + '.' : 'اكتملت معاينة التجربة بنجاح.';
+  result.textContent = selectedPlan
+    ? 'اكتملت معاينة باقة ' + selectedPlan + '.'
+    : 'اكتملت معاينة التجربة بنجاح.';
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
