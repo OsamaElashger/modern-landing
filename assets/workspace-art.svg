@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#23665c"/>
+      <stop offset=".5" stop-color="#153c3b"/>
+      <stop offset="1" stop-color="#102c34"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b4ffe2"/>
+      <stop offset=".55" stop-color="#47d6ae"/>
+      <stop offset="1" stop-color="#247c75"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#28685e"/>
+      <stop offset="1" stop-color="#102d36"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0bf"/>
+      <stop offset="1" stop-color="#d59945"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#45d8ac" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#45d8ac" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="210" cy="160" rx="190" ry="55" fill="url(#glow)"/>
+  <g stroke="#56bba6" stroke-width=".8" opacity=".24">
+    <path d="m25 150 185-92 185 92-185 64L25 150Z"/>
+    <path d="m52 163 185-92m-158 105 185-92m-157 105 185-92m-158 105 185-92m-158 105 185-92"/>
+    <path d="m52 137 185 77M79 124l185 77M107 111l185 77M134 98l185 77M162 85l185 77"/>
+  </g>
+  <g stroke="url(#edge)" stroke-width="1.3" stroke-linejoin="round">
+    <path d="m210 75 112 53-112 54-112-54 112-53Z" fill="url(#top)"/>
+    <path d="m98 128 112 54 112-54v11l-112 54-112-54v-11Z" fill="url(#side)"/>
+    <path d="m210 182 0 11" opacity=".6"/>
+    <path d="m210 49 112 53-112 54-112-54 112-53Z" fill="url(#top)"/>
+    <path d="m98 102 112 54 112-54v11l-112 54-112-54v-11Z" fill="url(#side)"/>
+    <path d="m210 156 0 11" opacity=".6"/>
+    <path d="m210 23 112 53-112 54-112-54 112-53Z" fill="url(#top)"/>
+    <path d="m98 76 112 54 112-54v11l-112 54-112-54V76Z" fill="url(#side)"/>
+    <path d="m210 130 0 11" opacity=".8"/>
+    <path d="m210 36 84 40-84 40-84-40 84-40Z" opacity=".6"/>
+    <path d="m210 48 59 28-59 29-59-29 59-28Z" opacity=".7"/>
+  </g>
+  <path d="m210 56 41 20-41 20-41-20 41-20Z" fill="#24594c" stroke="url(#gold)" stroke-width="1.5"/>
+  <path d="m210 62 29 14-29 14-29-14 29-14Z" fill="url(#gold)" opacity=".92"/>
+  <g stroke="#e7c17b" stroke-width="1.4" opacity=".9">
+    <path d="M71 69v14m-7-7h14M347 106v12m-6-6h12"/>
+    <path d="m340 43 5 3-5 3-5-3 5-3ZM72 118l4 2-4 3-4-3 4-2Z" fill="#e7c17b"/>
+  </g>
+</svg>

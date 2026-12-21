@@ -1,0 +1,314 @@
+:root {
+  --gold: #eac47d;
+  --deep-teal: #153b37;
+  --panel-border: #293d49;
+}
+
+.sidebar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #315e55 transparent;
+  background: linear-gradient(180deg, #12232d, #101923 72%);
+}
+.side-nav button.active {
+  color: #b9f5df;
+  background: linear-gradient(105deg, #204a42, #183a38);
+  border-color: #388c77;
+  box-shadow: inset -3px 0 #64dfb7;
+}
+.side-promo {
+  background: radial-gradient(ellipse at 0 0, #345e50, #172c32 75%);
+  border-color: #466e5c;
+}
+.side-promo .promo-icon,
+.side-promo strong {
+  color: var(--gold);
+}
+.side-promo a {
+  border-color: #769584;
+}
+.welcome {
+  border-color: #315e55;
+  background:
+    radial-gradient(ellipse at 14% 70%, #225548 0%, transparent 42%),
+    linear-gradient(110deg, #152c32, #14232d 55%, #15202c);
+}
+.welcome-art img {
+  width: 100%;
+  height: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px #49d9ae35);
+}
+.welcome-tag {
+  color: #aff4d9;
+  border-color: #4b9c8070;
+  background: #38856727;
+}
+.welcome-tag span {
+  background: #69dfb6;
+  box-shadow: 0 0 10px #53d9aa;
+}
+.metric,
+.panel {
+  border-color: var(--panel-border);
+  background: linear-gradient(145deg, #17242e, #121b26 80%);
+}
+.primary-button {
+  background: linear-gradient(110deg, #a0f0d1, #54cba6);
+  border-color: #8de8c7;
+  color: #102c25;
+}
+.chart-wrap .grid-line {
+  stroke: #30424d;
+}
+.agenda-panel,
+#breakdown-panel {
+  margin-top: 16px;
+}
+.agenda-list {
+  display: grid;
+  gap: 8px;
+}
+.agenda-row,
+.team-card,
+.breakdown-row {
+  width: 100%;
+  text-align: start;
+  border: 1px solid var(--panel-border);
+  background: #192833;
+  border-radius: 12px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.agenda-row:hover,
+.team-card:hover,
+.breakdown-row:hover {
+  border-color: #478873;
+  background: #1c3036;
+}
+.agenda-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+}
+.date-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 43px;
+  height: 45px;
+  border-radius: 10px;
+  color: #a9efd5;
+  background: #275044;
+  line-height: 1.25;
+}
+.date-tile b {
+  font-size: 18px;
+}
+.date-tile small,
+.agenda-copy small,
+.team-person small,
+.detail-strip small,
+.breakdown-row small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.agenda-copy,
+.team-person span:last-child,
+.detail-strip > div,
+.breakdown-row > span:first-child {
+  display: grid;
+  gap: 2px;
+}
+.agenda-copy {
+  flex: 1;
+  min-width: 0;
+}
+.agenda-copy strong,
+.team-person strong,
+.breakdown-row strong {
+  font-size: 14px;
+}
+.agenda-row .badge {
+  flex: none;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.team-card {
+  padding: 15px;
+}
+.team-person,
+.team-stats,
+.calendar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.team-person .avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 17px;
+}
+.team-stats {
+  margin-top: 14px;
+  gap: 8px;
+}
+.team-stats span {
+  flex: 1;
+  background: #22313c;
+  padding: 7px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.team-stats b {
+  display: block;
+  font-size: 16px;
+  color: var(--text);
+}
+.team-link {
+  display: block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 12px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.weekday {
+  text-align: center;
+  color: var(--muted);
+  padding: 7px 0;
+  font-size: 12px;
+}
+.calendar-day,
+.calendar-blank {
+  min-height: 68px;
+  border: 1px solid var(--panel-border);
+  background: #192630;
+  border-radius: 9px;
+}
+.calendar-blank {
+  opacity: 0.35;
+}
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 7px;
+  font-size: 14px;
+}
+.calendar-day small {
+  color: #a8e8d2;
+  background: #285143;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+.calendar-day.today b {
+  color: var(--gold);
+}
+.calendar-day[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #214438;
+}
+.calendar-agenda {
+  margin-top: 18px;
+}
+.calendar-agenda h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+.breakdown-list {
+  display: grid;
+  gap: 8px;
+}
+.breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(70px, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.breakdown-bar {
+  height: 7px;
+  border-radius: 8px;
+  background: #30404a;
+  overflow: hidden;
+}
+.breakdown-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent-row);
+  border-radius: inherit;
+}
+.detail-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid #396456;
+  background: #1b302f;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.detail-strip b,
+.detail-strip strong {
+  font-size: 14px;
+}
+select.badge {
+  border: 0;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+#task-list select option {
+  color: var(--text);
+  background: #192630;
+}
+
+@media (max-width: 1150px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px), (min-width: 740px) and (max-width: 900px) {
+  .breakdown-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .calendar-day,
+  .calendar-blank {
+    min-height: 47px;
+  }
+  .calendar-day {
+    padding: 4px;
+  }
+  .calendar-day small,
+  .weekday {
+    font-size: 9px;
+  }
+}
+@media (max-width: 480px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  .agenda-row {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

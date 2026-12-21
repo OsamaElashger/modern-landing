@@ -46,12 +46,23 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const number = (value) => new Intl.NumberFormat('ar').format(value);
 const storageKey = 'madar-dashboard-demo-v1';
 const statusNames = { todo: 'قيد الانتظار', progress: 'قيد التنفيذ', done: 'مكتملة' };
-const colors = ['#ae92ff', '#6ec9ed', '#ed9acb', '#75d9b0'];
+const colors = ['#62d9b8', '#6ec9ed', '#f0d197', '#75d9b0'];
 const projectIcons = ['layout', 'phone', 'pen', 'folder'];
 const people = [
-  { name: 'أحمد سالم', initial: 'أ', color: 'purple' },
-  { name: 'سارة علي', initial: 'س', color: 'pink' },
-  { name: 'عمر حسن', initial: 'ع', color: 'blue' }
+  { name: 'أحمد سالم', initial: 'أ', color: 'jade' },
+  { name: 'سارة علي', initial: 'س', color: 'gold' },
+  { name: 'عمر حسن', initial: 'ع', color: 'blue' },
+  { name: 'ليان محمد', initial: 'ل', color: 'jade' },
+  { name: 'يوسف خالد', initial: 'ي', color: 'gold' },
+  { name: 'ريم ناصر', initial: 'ر', color: 'blue' }
+];
+const roles = [
+  'مدير الفريق',
+  'مصممة واجهات',
+  'مطور تطبيقات',
+  'مصممة تجربة المستخدم',
+  'مطور ويب',
+  'مختصة الهوية'
 ];
 
 function dateOffset(days) {
@@ -69,9 +80,30 @@ function dateOffset(days) {
 function initialData() {
   return {
     projects: [
-      { id: 1, name: 'منصة إدارة المحتوى', description: 'تصميم الويب', progress: 78 },
-      { id: 2, name: 'تطبيق مدار للجوال', description: 'تطوير التطبيق', progress: 54 },
-      { id: 3, name: 'الهوية البصرية', description: 'تصميم العلامة', progress: 32 }
+      {
+        id: 1,
+        name: 'منصة إدارة المحتوى',
+        description: 'تصميم وتطوير تجربة الويب',
+        progress: 78,
+        owner: 1,
+        deadline: dateOffset(14)
+      },
+      {
+        id: 2,
+        name: 'تطبيق مدار للجوال',
+        description: 'تطوير تجربة التطبيق للجوال',
+        progress: 54,
+        owner: 2,
+        deadline: dateOffset(25)
+      },
+      {
+        id: 3,
+        name: 'الهوية البصرية',
+        description: 'تصميم نظام الهوية للعلامة',
+        progress: 32,
+        owner: 5,
+        deadline: dateOffset(35)
+      }
     ],
     tasks: [
       {
@@ -113,6 +145,62 @@ function initialData() {
         person: 1,
         status: 'done',
         date: dateOffset(-2)
+      },
+      {
+        id: 6,
+        name: 'اختبار تجربة النشر',
+        project: 1,
+        person: 4,
+        status: 'todo',
+        date: dateOffset(1)
+      },
+      {
+        id: 7,
+        name: 'مراجعة مسار المستخدم',
+        project: 2,
+        person: 3,
+        status: 'progress',
+        date: dateOffset(5)
+      },
+      {
+        id: 8,
+        name: 'تحضير ملفات الخطوط',
+        project: 3,
+        person: 5,
+        status: 'todo',
+        date: dateOffset(7)
+      },
+      {
+        id: 9,
+        name: 'تحديث صفحة التقارير',
+        project: 1,
+        person: 4,
+        status: 'progress',
+        date: dateOffset(6)
+      },
+      {
+        id: 10,
+        name: 'مراجعة شاشات الدخول',
+        project: 2,
+        person: 1,
+        status: 'done',
+        date: dateOffset(-3)
+      },
+      {
+        id: 11,
+        name: 'توثيق مكونات الهوية',
+        project: 3,
+        person: 5,
+        status: 'todo',
+        date: dateOffset(9)
+      },
+      {
+        id: 12,
+        name: 'اختبار عرض الهاتف',
+        project: 2,
+        person: 2,
+        status: 'progress',
+        date: dateOffset(11)
       }
     ],
     activity: [
@@ -144,16 +232,24 @@ function loadData() {
 let data = loadData();
 let view = 'overview';
 let selectedProject = null;
+let selectedPerson = null;
+let editingProject = null;
+let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let selectedDay = dateOffset(0);
 let toastTimer;
 const viewNames = {
   overview: 'نظرة عامة',
   projects: 'المشاريع',
   tasks: 'المهام',
+  team: 'الفريق',
+  calendar: 'التقويم',
   reports: 'التقارير'
 };
 const viewDescriptions = {
   projects: 'تابع تقدم مشاريع الفريق وأضف مشاريع جديدة.',
   tasks: 'راجع المهام وحدد ما اكتمل منها.',
+  team: 'تابع توزيع المهام ومسؤوليات أعضاء الفريق.',
+  calendar: 'استعرض مواعيد المهام على مدار الشهر.',
   reports: 'استعرض مؤشرات الأداء ونشاط الفريق عبر الفترات المختلفة.'
 };
 
@@ -188,6 +284,14 @@ function escapeText(value) {
 
 function projectById(id) {
   return data.projects.find((project) => project.id === Number(id));
+}
+
+function projectOwner(project) {
+  return people[project.owner ?? 0] || people[0];
+}
+
+function projectDeadline(project) {
+  return project.deadline || dateOffset(14);
 }
 
 function formatDate(value) {
@@ -338,7 +442,7 @@ function renderChart() {
     number(total) +
     ' مهمة">' +
     '<defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop stop-color="#a881ff" stop-opacity=".38"/><stop offset="1" stop-color="#a881ff" stop-opacity="0"/>' +
+    '<stop stop-color="#8cf4e8" stop-opacity=".38"/><stop offset="1" stop-color="#8cf4e8" stop-opacity="0"/>' +
     '</linearGradient></defs>' +
     grid +
     '<path d="' +
@@ -346,7 +450,7 @@ function renderChart() {
     ' L572 170 L42 170 Z" fill="url(#chart-fill)"/>' +
     '<path d="' +
     line +
-    '" fill="none" stroke="#b697ff" stroke-width="3" stroke-linecap="round"/>' +
+    '" fill="none" stroke="#a0f6ec" stroke-width="3" stroke-linecap="round"/>' +
     points
       .map(
         (point, index) =>
@@ -363,7 +467,7 @@ function renderChart() {
     points[6].x +
     '" cy="' +
     points[6].y +
-    '" r="4" fill="#d5c4ff"/>' +
+    '" r="4" fill="#c9faf4"/>' +
     labels +
     '</svg>' +
     '<div class="chart-tip" hidden></div>';
@@ -400,12 +504,15 @@ function renderProjects() {
 function renderTasks() {
   const search = $('#search').value.trim().toLowerCase();
   const filter = $('#task-filter').value;
-  const tasks = data.tasks.filter(
+  const matching = data.tasks.filter(
     (task) =>
       (!search || task.name.toLowerCase().includes(search)) &&
       (filter === 'all' || task.status === filter) &&
-      (selectedProject === null || task.project === selectedProject)
+      (selectedProject === null || task.project === selectedProject) &&
+      (selectedPerson === null || task.person === selectedPerson)
   );
+  const tasks =
+    view === 'overview' && !search && filter === 'all' ? matching.slice(0, 5) : matching;
   $('#task-list').innerHTML = tasks
     .map((task) => {
       const project = projectById(task.project);
@@ -424,11 +531,26 @@ function renderTasks() {
         '</span>' +
         person.name +
         '</div></td>' +
-        '<td><span class="badge ' +
+        '<td><select class="badge ' +
         task.status +
+        '" data-status="' +
+        task.id +
+        '" aria-label="حالة ' +
+        escapeText(task.name) +
         '">' +
-        statusNames[task.status] +
-        '</span></td>' +
+        Object.entries(statusNames)
+          .map(
+            ([key, label]) =>
+              '<option value="' +
+              key +
+              '"' +
+              (task.status === key ? ' selected' : '') +
+              '>' +
+              label +
+              '</option>'
+          )
+          .join('') +
+        '</select></td>' +
         '<td>' +
         formatDate(task.date) +
         '</td><td><button class="task-check ' +
@@ -447,8 +569,14 @@ function renderTasks() {
     .join('');
   $('#empty-tasks').hidden = tasks.length > 0;
   const project = projectById(selectedProject);
-  $('#project-filter').hidden = !project;
-  $('#project-filter').textContent = project ? project.name + ' ×' : '';
+  const person = selectedPerson !== null ? people[selectedPerson] : null;
+  $('#project-filter').hidden = !project && !person;
+  $('#project-filter').textContent = project
+    ? project.name + ' ×'
+    : person
+      ? person.name + ' ×'
+      : '';
+  renderProjectDetail(project);
 }
 
 function renderActivity() {
@@ -487,8 +615,8 @@ function renderActivity() {
 function renderWorkload() {
   const states = [
     { key: 'done', color: '#69d8ac' },
-    { key: 'progress', color: '#ae92ff' },
-    { key: 'todo', color: '#77728f' }
+    { key: 'progress', color: '#62d9b8' },
+    { key: 'todo', color: '#657c9c' }
   ];
   const total = data.tasks.length;
   let start = 0;
@@ -502,7 +630,7 @@ function renderWorkload() {
   $('#workload-total').textContent = number(total);
   $('#workload-donut').style.background = total
     ? 'conic-gradient(' + segments.map((state) => state.segment).join(', ') + ')'
-    : '#302b42';
+    : '#2b3542';
   $('#workload-legend').innerHTML = segments
     .map(
       (state) =>
@@ -523,6 +651,7 @@ function render() {
   renderTasks();
   renderActivity();
   renderWorkload();
+  renderDetails();
 }
 
 function closeMenu() {
@@ -552,12 +681,17 @@ function changeView(next) {
   });
   $('#welcome').hidden = next !== 'overview';
   $('#metrics-section').hidden = next !== 'overview' && next !== 'reports';
-  $('#analytics-grid').hidden = next === 'tasks';
+  $('#analytics-grid').hidden = !['overview', 'projects', 'reports'].includes(next);
   $('#chart-panel').hidden = next === 'projects';
   $('#projects-panel').hidden = next === 'reports';
-  $('#tasks-panel').hidden = next === 'projects' || next === 'reports';
+  $('#tasks-panel').hidden = !['overview', 'tasks'].includes(next);
   $('#activity-panel').hidden = next !== 'overview';
-  $('#insights-grid').hidden = next === 'projects' || next === 'tasks';
+  $('#insights-grid').hidden = !['overview', 'reports'].includes(next);
+  $('#agenda-panel').hidden = next !== 'overview';
+  $('#team-panel').hidden = next !== 'team';
+  $('#calendar-panel').hidden = next !== 'calendar';
+  $('#breakdown-panel').hidden = next !== 'reports';
+  $('#all-tasks').hidden = next !== 'overview';
   $('#all-projects').hidden = next === 'projects';
   $('#add-project').hidden = next !== 'projects';
   $('.task-head h2').textContent = next === 'tasks' ? 'جميع المهام' : 'المهام الأخيرة';
@@ -571,6 +705,7 @@ $$('[data-view]')
   .forEach((button) => {
     button.addEventListener('click', () => {
       selectedProject = null;
+      selectedPerson = null;
       $('#search').value = '';
       $('#task-filter').value = 'all';
       changeView(button.dataset.view);
@@ -582,6 +717,7 @@ $('#project-list').addEventListener('click', (event) => {
   const button = event.target.closest('[data-project]');
   if (!button) return;
   selectedProject = Number(button.dataset.project);
+  selectedPerson = null;
   $('#search').value = '';
   $('#task-filter').value = 'all';
   changeView('tasks');
@@ -589,9 +725,18 @@ $('#project-list').addEventListener('click', (event) => {
 });
 $('#project-filter').addEventListener('click', () => {
   selectedProject = null;
+  selectedPerson = null;
   renderTasks();
 });
 $('#task-filter').addEventListener('change', renderTasks);
+$('#all-tasks').addEventListener('click', () => {
+  selectedProject = null;
+  selectedPerson = null;
+  $('#search').value = '';
+  $('#task-filter').value = 'all';
+  changeView('tasks');
+  renderTasks();
+});
 $('#search').addEventListener('input', () => {
   if (view !== 'tasks') changeView('tasks');
   renderTasks();
@@ -623,6 +768,17 @@ $('#task-list').addEventListener('click', (event) => {
   saveData();
   render();
   showToast(task.status === 'done' ? 'تم إكمال المهمة' : 'تمت إعادة فتح المهمة');
+});
+$('#task-list').addEventListener('change', (event) => {
+  const select = event.target.closest('[data-status]');
+  if (!select) return;
+  const task = data.tasks.find((item) => item.id === Number(select.dataset.status));
+  if (!task) return;
+  task.status = select.value;
+  addActivity('تم تحديث حالة ' + task.name, 'check');
+  saveData();
+  render();
+  showToast('تم تحديث حالة المهمة');
 });
 
 $('#period').addEventListener('change', renderChart);
@@ -670,6 +826,7 @@ $('#reset-demo').addEventListener('click', () => {
   saveData();
   render();
   selectedProject = null;
+  selectedPerson = null;
   $('#search').value = '';
   $('#task-filter').value = 'all';
   changeView('overview');
@@ -686,6 +843,7 @@ $('#add-task').addEventListener('click', () => {
     )
     .join('');
   if (selectedProject !== null) $('#task-project').value = String(selectedProject);
+  $('#task-person').value = String(selectedPerson ?? 0);
   $('#task-date').value = dateOffset(1);
   $('#task-dialog').showModal();
 });
@@ -698,8 +856,8 @@ $('#task-form').addEventListener('submit', (event) => {
     id: Date.now(),
     name,
     project: Number($('#task-project').value),
-    person: 0,
-    status: 'todo',
+    person: Number($('#task-person').value),
+    status: $('#new-task-status').value,
     date: $('#task-date').value
   });
   addActivity('تمت إضافة مهمة ' + name, 'plus');
@@ -712,29 +870,33 @@ $('#task-form').addEventListener('submit', (event) => {
   showToast('تمت إضافة المهمة');
 });
 $('#add-project').addEventListener('click', () => {
-  $('#project-form').reset();
-  $('#project-dialog').showModal();
+  openProjectForm();
 });
 $('#close-project').addEventListener('click', () => $('#project-dialog').close());
 $('#project-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const name = $('#project-title').value.trim();
   if (!name) return;
-  data.projects.push({
-    id: Date.now(),
+  const values = {
     name,
     description: $('#project-description').value.trim(),
-    progress: 0
-  });
-  addActivity('تمت إضافة مشروع ' + name, 'folder');
+    owner: Number($('#project-owner').value),
+    deadline: $('#project-deadline').value,
+    progress: Number($('#project-progress').value)
+  };
+  const project = projectById(editingProject);
+  if (project) Object.assign(project, values);
+  else data.projects.push({ id: Date.now(), ...values });
+  addActivity((project ? 'تم تحديث مشروع ' : 'تمت إضافة مشروع ') + name, 'folder');
   data.read = false;
   saveData();
   $('#project-dialog').close();
   render();
-  showToast('تمت إضافة المشروع');
+  showToast(project ? 'تم تحديث المشروع' : 'تمت إضافة المشروع');
 });
 
 addIcons();
+setupDetails();
 $('#today').textContent = new Intl.DateTimeFormat('ar-u-ca-gregory', {
   weekday: 'long',
   day: 'numeric',
