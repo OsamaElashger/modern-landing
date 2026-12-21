@@ -16,7 +16,7 @@ const apps = [
   ['calculator', 'الآلة الحاسبة', 'grid', 'إجراء العمليات الحسابية'],
   ['paint', 'الرسام', 'monitor', 'الرسم وتحرير الصور']
 ];
-const tones = ['#eab07b', '#c88cb5', '#87c7bd', '#a6a7e6'];
+const tones = ['#638cff', '#ad94ff', '#55d5d0', '#ff947e'];
 let page = 'overview';
 let stats = null;
 let samples = [];
@@ -25,9 +25,11 @@ let directory = null;
 let folderStack = [];
 let fileEntries = [];
 let mailItems = [];
+let installed = [];
+let inventoryState = 'idle';
 let activity = readStore('md-activity', []);
 let reminders = readStore('md-reminders', []);
-let preferences = readStore('md-prefs', { accent: 'amber', compact: false, desktop: false });
+let preferences = readStore('md-prefs', { accent: 'blue', compact: false, desktop: false });
 
 function readStore(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -98,16 +100,14 @@ function renderNav() {
 }
 function orbitArt() {
   return '<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 220">' +
-    '<defs><radialGradient id="orb"><stop stop-color="#f6c894"/><stop offset=".55" stop-color="#c38876"/><stop offset="1" stop-color="#754d61"/></radialGradient>' +
-    '<linearGradient id="ring" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8cf9c"/><stop offset=".5" stop-color="#c18ba6"/><stop offset="1" stop-color="#8a627e"/></linearGradient></defs>' +
-    '<g opacity=".2" stroke="#e3a99e" fill="none"><circle cx="170" cy="110" r="91"/><circle cx="170" cy="110" r="103"/><path d="M33 110h274M170 4v212" stroke-dasharray="3 7"/></g>' +
-    '<g class="orbit"><circle cx="170" cy="110" r="48" fill="url(#orb)"/>' +
-    '<g fill="none" stroke="#f5c6a8" opacity=".38">' +
-    Array.from({ length: 9 }, (_, i) => '<ellipse cx="170" cy="110" rx="' + (7 + i * 4.7) + '" ry="48"/>').join('') +
-    '<path d="M122 110h96M127 92q43 14 86 0M127 128q43-14 86 0"/></g>' +
-    '<g transform="rotate(-28 170 110)" fill="none" stroke="url(#ring)">' +
-    Array.from({ length: 5 }, (_, i) => '<ellipse cx="170" cy="110" rx="' + (76 + i * 9) + '" ry="' + (19 + i * 3.5) + '" stroke-width="' + (i === 2 ? 3 : 1.5) + '"/>').join('') +
-    '</g><circle cx="252" cy="65" r="4" fill="#f6c58f"/><circle cx="91" cy="145" r="3" fill="#eab07b"/></g></svg></div>';
+    '<defs><linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a9d9ff"/><stop offset=".45" stop-color="#638cff"/><stop offset="1" stop-color="#6553c5"/></linearGradient>' +
+    '<linearGradient id="edge" x1="0" x2="1"><stop stop-color="#55d5d0"/><stop offset="1" stop-color="#ad94ff"/></linearGradient></defs>' +
+    '<g fill="none" stroke="#9ebeff" opacity=".25"><ellipse cx="170" cy="111" rx="132" ry="65" transform="rotate(-17 170 111)"/>' +
+    '<ellipse cx="170" cy="111" rx="110" ry="88" transform="rotate(17 170 111)"/><path d="M28 110h284M170 5v210" stroke-dasharray="3 7"/></g>' +
+    '<g class="orbit">' + [145, 123, 101].map((y, i) =>
+      '<path d="M80 ' + y + 'l90-42 90 42-90 43z" fill="url(#glass)" opacity="' + (.38 + i * .25) + '" stroke="url(#edge)" stroke-width="2"/>' +
+      '<path d="M80 ' + y + 'v7l90 44 90-44v-7" fill="none" stroke="url(#edge)" stroke-width="2"/>').join('') +
+    '<circle cx="270" cy="58" r="4" fill="#55d5d0"/><circle cx="69" cy="154" r="3" fill="#ad94ff"/></g></svg></div>';
 }
 function metric(id, label, symbol, color) {
   return '<article class="metric" style="--tone:' + color + '"><div class="metric-head"><span>' + label + '</span>' + tile(symbol, color) +
@@ -121,14 +121,14 @@ function metricsGrid() {
 }
 function chart() {
   return '<svg class="chart" viewBox="0 0 500 165" preserveAspectRatio="none" aria-label="رسم استخدام المعالج والذاكرة">' +
-    '<defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#eab07b" stop-opacity=".34"/><stop offset="1" stop-color="#eab07b" stop-opacity="0"/></linearGradient></defs>' +
+    '<defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#638cff" stop-opacity=".34"/><stop offset="1" stop-color="#638cff" stop-opacity="0"/></linearGradient></defs>' +
     [15, 60, 105, 150].map(y => '<path d="M0 ' + y + 'H500" stroke="#514657" stroke-dasharray="4 5" opacity=".65"/>').join('') +
-    '<path id="chart-area" fill="url(#chart-fill)"/><path id="chart-cpu" fill="none" stroke="#eab07b" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
-    '<path id="chart-memory" fill="none" stroke="#c88cb5" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>' +
+    '<path id="chart-area" fill="url(#chart-fill)"/><path id="chart-cpu" fill="none" stroke="#638cff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+    '<path id="chart-memory" fill="none" stroke="#ad94ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>' +
     '<div class="chart-labels"><span>البداية</span><span>الآن</span></div>';
 }
 function chartCard() {
-  return '<section class="card"><div class="card-head"><h2>اتجاه الأداء</h2><span class="muted">● المعالج <span style="color:#c88cb5">● الذاكرة</span></span></div>' + chart() + '</section>';
+  return '<section class="card"><div class="card-head"><h2>اتجاه الأداء</h2><span class="muted">● المعالج <span style="color:#ad94ff">● الذاكرة</span></span></div>' + chart() + '</section>';
 }
 function quickCard() {
   const actions = [['files', 'استعراض الملفات', 'folder'], ['mail', 'فتح البريد', 'mail'], ['notifications', 'إضافة تذكير', 'bell'], ['applications', 'فتح تطبيق', 'apps']];
@@ -434,7 +434,7 @@ function checkReminders() {
     r.done = true; changed = true;
     log('تذكير: ' + r.text, 'bell'); toast(r.text);
     if (preferences.desktop && 'Notification' in window && Notification.permission === 'granted') {
-      try { new Notification('مدار الجهاز', { body: r.text }); } catch { /* Browser may require a service worker. */ }
+      try { new Notification('Management', { body: r.text }); } catch { /* Browser may require a service worker. */ }
     }
   }
   if (changed) {
@@ -443,11 +443,91 @@ function checkReminders() {
   }
 }
 function applicationsPage() {
-  return heading('التطبيقات', 'افتح تطبيقات ويندوز الشائعة مباشرة من اللوحة.') +
-    '<div class="app-grid">' + apps.map(([id, label, symbol, description], i) =>
-      '<button class="app-tile" data-launch="' + id + '">' + tile(symbol, tones[i]) + '<b>' + label +
-      '</b><span class="muted">' + description + '</span><span style="color:var(--accent)">' + icon('external') + '</span></button>').join('') +
-    '</div><div class="notice wide-card">تُفتح التطبيقات على الجهاز الذي يشغّل الخادم المحلي.</div>';
+  return heading('إدارة التطبيقات', 'استعرض تطبيقات ويندوز وشغّلها أو ابدأ إزالتها من مكان واحد.') +
+    '<div class="card inventory-tools"><div class="card-head"><h2>التطبيقات المثبتة</h2><span class="muted" id="app-count"></span></div>' +
+    '<div class="inventory-filters"><input id="app-filter" placeholder="ابحث باسم التطبيق أو الناشر" aria-label="البحث في التطبيقات">' +
+    '<select id="app-source" aria-label="مصدر التطبيق"><option value="">كل المصادر</option><option value="Desktop">سطح المكتب</option>' +
+    '<option value="Store">المتجر</option><option value="Start">قائمة ابدأ</option></select>' +
+    '<select id="app-sort" aria-label="ترتيب التطبيقات"><option value="asc">الاسم أ–ي</option><option value="desc">الاسم ي–أ</option></select>' +
+    '<button class="secondary" data-action="refresh-apps">تحديث</button>' +
+    '<button class="secondary" data-action="windows-apps">إعدادات التطبيقات</button></div></div>' +
+    '<div id="installed-list" class="installed-list"></div>' +
+    '<div class="notice wide-card">تظهر التطبيقات المسجلة في ويندوز وقائمة ابدأ. قد لا تظهر التطبيقات المحمولة. بعض تطبيقات النظام لا تسمح بالإزالة، وقد يطلب برنامج الإزالة موافقة ويندوز.</div>';
+}
+function drawInstalled() {
+  const host = $('#installed-list');
+  if (!host) return;
+  if (inventoryState === 'loading') {
+    host.innerHTML = '<div class="empty">جارٍ قراءة قائمة التطبيقات من ويندوز…</div>';
+    $('#app-count').textContent = '';
+    return;
+  }
+  if (inventoryState === 'error') {
+    host.innerHTML = '<div class="notice">تعذر قراءة التطبيقات. تأكد من تشغيل اللوحة على ويندوز ثم اضغط تحديث.</div>';
+    $('#app-count').textContent = '';
+    return;
+  }
+  const query = $('#app-filter').value.trim().toLowerCase();
+  const source = $('#app-source').value;
+  const direction = $('#app-sort').value === 'desc' ? -1 : 1;
+  const matches = installed.filter(app => (!source || app.source === source) &&
+    (app.name + ' ' + app.publisher).toLowerCase().includes(query))
+    .sort((a, b) => direction * a.name.localeCompare(b.name));
+  $('#app-count').textContent = matches.length + ' من ' + installed.length;
+  host.innerHTML = matches.length ? matches.map((app, index) => {
+    const initials = app.name.trim().slice(0, 2).toUpperCase();
+    const sourceName = { Desktop: 'سطح المكتب', Store: 'المتجر', Start: 'قائمة ابدأ' }[app.source];
+    return '<article class="installed-card"><div class="installed-top"><span class="app-initial" style="--tone:' +
+      tones[index % tones.length] + '">' + esc(initials) + '</span><div class="row-copy"><b dir="auto">' + esc(app.name) +
+      '</b><small dir="auto">' + esc(app.publisher || sourceName) + '</small></div></div>' +
+      '<div class="installed-meta"><span class="source-tag">' + sourceName + '</span>' +
+      (app.version ? '<span dir="ltr">' + esc(app.version) + '</span>' : '') + '</div>' +
+      '<div class="button-row"><button class="secondary" data-app-launch="' + esc(app.id) + '" ' +
+      (app.canLaunch ? '' : 'disabled') + '>' + icon('external') + ' تشغيل</button>' +
+      '<button class="secondary remove-button" data-app-remove="' + esc(app.id) + '" ' +
+      (app.canUninstall ? '' : 'disabled') + '>إزالة</button></div></article>';
+  }).join('') : '<div class="empty">لا توجد تطبيقات مطابقة.</div>';
+}
+async function loadInstalled() {
+  inventoryState = 'loading'; drawInstalled();
+  try {
+    const response = await fetch('/api/apps', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Unavailable');
+    installed = await response.json();
+    inventoryState = 'ready';
+  } catch { inventoryState = 'error'; }
+  drawInstalled();
+}
+async function manageInstalled(action, id = '') {
+  const response = await fetch('/api/apps/' + action + (id ? '/' + id : ''), { method: 'POST' });
+  if (!response.ok) throw new Error('Unavailable');
+}
+async function launchInstalled(id) {
+  const app = installed.find(item => item.id === id);
+  if (!app) return;
+  try {
+    await manageInstalled('launch', id);
+    log('تم طلب تشغيل ' + app.name, 'apps'); toast('تم طلب تشغيل ' + app.name);
+  } catch { toast('تعذر تشغيل التطبيق. حدّث القائمة وحاول مجدداً.'); }
+}
+function confirmRemove(id) {
+  const app = installed.find(item => item.id === id);
+  if (!app?.canUninstall) return;
+  dialog('إزالة التطبيق', '<p>هل تريد بدء إزالة <b dir="auto">' + esc(app.name) +
+    '</b>؟ قد تُحذف بيانات التطبيق أثناء الإزالة.</p><div class="button-row">' +
+    '<button class="primary" id="confirm-remove">تأكيد الإزالة</button><button class="secondary" id="cancel-remove">إلغاء</button></div>', body => {
+    body.querySelector('#cancel-remove').onclick = closeDialog;
+    body.querySelector('#confirm-remove').onclick = async event => {
+      event.currentTarget.disabled = true;
+      try {
+        await manageInstalled('uninstall', id);
+        closeDialog(); log('تم طلب إزالة ' + app.name, 'apps');
+        toast('تم طلب الإزالة. حدّث القائمة بعد انتهاء العملية.');
+      } catch {
+        closeDialog(); toast('تعذر بدء الإزالة. جرّب إعدادات التطبيقات في ويندوز.');
+      }
+    };
+  });
 }
 async function launchApp(id) {
   try {
@@ -458,13 +538,13 @@ async function launchApp(id) {
   } catch { toast('تعذر فتح التطبيق على هذا الجهاز.'); }
 }
 const accents = {
-  amber: ['#eab07b', '234,176,123'],
-  rose: ['#c88cb5', '200,140,181'],
-  mint: ['#87c7bd', '135,199,189'],
-  lilac: ['#a6a7e6', '166,167,230']
+  blue: ['#638cff', '99,140,255'],
+  cyan: ['#55d5d0', '85,213,208'],
+  violet: ['#ad94ff', '173,148,255'],
+  coral: ['#ff947e', '255,148,126']
 };
 function applyPreferences() {
-  const [color, rgb] = accents[preferences.accent] || accents.amber;
+  const [color, rgb] = accents[preferences.accent] || accents.blue;
   document.documentElement.style.setProperty('--accent', color);
   document.documentElement.style.setProperty('--accent-rgb', rgb);
   document.body.classList.toggle('compact', !!preferences.compact);
@@ -474,7 +554,7 @@ function preferencesPage() {
     '<div class="panel-grid"><section class="card"><div class="card-head"><h2>لون التمييز</h2>' + tile('sliders') + '</div>' +
     '<div class="swatches">' + Object.entries(accents).map(([key, [color]]) =>
       '<button class="swatch ' + (preferences.accent === key ? 'selected' : '') + '" data-accent="' + key +
-      '" style="background:' + color + '" aria-label="' + ({ amber: 'كهرماني', rose: 'وردي', mint: 'نعناعي', lilac: 'بنفسجي' })[key] + '"></button>').join('') +
+      '" style="background:' + color + '" aria-label="' + ({ blue: 'أزرق', cyan: 'سماوي', violet: 'بنفسجي', coral: 'مرجاني' })[key] + '"></button>').join('') +
     '</div></section><section class="card"><div class="card-head"><h2>العرض والإشعارات</h2></div>' +
     '<label class="toggle-line">عرض مضغوط <input type="checkbox" id="compact-toggle" ' + (preferences.compact ? 'checked' : '') + '></label>' +
     '<label class="toggle-line">إشعارات سطح المكتب <input type="checkbox" id="desktop-toggle" ' + (preferences.desktop ? 'checked' : '') + '></label></section></div>';
@@ -485,6 +565,13 @@ function render() {
   $('#content').innerHTML = '<div class="page">' + views[page]() + '</div>';
   updateMetrics();
   if (page === 'files') void readFolder();
+  if (page === 'applications') {
+    $('#app-filter').oninput = drawInstalled;
+    $('#app-source').onchange = drawInstalled;
+    $('#app-sort').onchange = drawInstalled;
+    if (inventoryState === 'idle') void loadInstalled();
+    else drawInstalled();
+  }
   if (page === 'mail') {
     $('#gmail-search').onsubmit = event => {
       event.preventDefault();
@@ -528,6 +615,8 @@ document.addEventListener('click', async event => {
     navigate(button.dataset.page); return;
   }
   if (button.dataset.file !== undefined) { await openFile(Number(button.dataset.file)); return; }
+  if (button.dataset.appLaunch) { await launchInstalled(button.dataset.appLaunch); return; }
+  if (button.dataset.appRemove) { confirmRemove(button.dataset.appRemove); return; }
   if (button.dataset.mail !== undefined) {
     const mail = mailItems[Number(button.dataset.mail)];
     if (mail) dialog(mail.subject, '<p class="muted">' + esc(mail.from) + '</p><pre id="mail-body" style="white-space:pre-wrap;max-height:45vh;overflow:auto;overflow-wrap:anywhere"></pre>', body => {
@@ -555,6 +644,10 @@ document.addEventListener('click', async event => {
     case 'import-mail': $('#mail-input').click(); break;
     case 'reminder': addReminder(); break;
     case 'notify-enable': await enableNotifications(); break;
+    case 'refresh-apps': await loadInstalled(); break;
+    case 'windows-apps':
+      try { await manageInstalled('settings'); } catch { toast('تعذر فتح إعدادات التطبيقات.'); }
+      break;
     case 'read-activity': $('#bell-dot').hidden = true; toast('تم تحديد النشاط كمقروء'); break;
   }
 });

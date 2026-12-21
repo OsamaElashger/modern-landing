@@ -20,7 +20,7 @@ node serve.mjs
 
 تتضمن صفحة أثر معرض أعمال تفاعلياً وخدمات ونموذجاً لتنزيل موجز مشروع محلياً.
 
-لوحة اللابتوب المحلية «مدار الجهاز» موجودة في [laptop-center](./laptop-center/README.md). شغّل `node server.mjs` من مجلدها ثم افتح http://127.0.0.1:8765.
+لوحة اللابتوب المحلية Management موجودة في [laptop-center](./laptop-center/README.md). شغّل `node server.mjs` من مجلدها ثم افتح http://127.0.0.1:8765.
 
 ## لوحة التحكم
 

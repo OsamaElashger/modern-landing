@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { readFile, statfs } from 'node:fs/promises';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
+import { listApps, manageApp } from './installed-apps.mjs';
 
 const run = promisify(execFile);
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -30,6 +31,7 @@ let lastSample = Date.now();
 let processes = [];
 let processRefresh = 0;
 let pendingProcesses = false;
+
 
 function sampleCpu() {
   if (Date.now() - lastSample < 700) return cpuPercent;
@@ -98,6 +100,15 @@ const server = http.createServer(async (request, response) => {
     if (request.method === 'GET' && url.pathname === '/api/metrics') {
       return json(response, 200, await metrics());
     }
+    if (request.method === 'GET' && url.pathname === '/api/apps') {
+      return json(response, 200, await listApps());
+    }
+    if (request.method === 'POST' && url.pathname.startsWith('/api/apps/')) {
+      const [, , , action, id = ''] = url.pathname.split('/');
+      if (!['launch', 'uninstall', 'settings'].includes(action)) return json(response, 400, { error: 'Unknown action' });
+      await manageApp(action, id);
+      return json(response, 200, { ok: true });
+    }
     if (request.method === 'POST' && url.pathname.startsWith('/api/launch/')) {
       const name = url.pathname.split('/').pop();
       if (process.platform !== 'win32' || !Object.hasOwn(applications, name)) {
@@ -123,5 +134,5 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log('Laptop Center is running at http://127.0.0.1:' + port);
+  console.log('Management is running at http://127.0.0.1:' + port);
 });
