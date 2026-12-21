@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b16" />
+    <title>مدار — لوحة التحكم</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body data-view="overview">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" alt="" />
+          <span>
+            مدار
+            <small>WORKSPACE</small>
+          </span>
+        </a>
+        <div class="workspace">
+          <div class="workspace-icon" data-icon="layers"></div>
+          <div>
+            <strong>فريق التصميم</strong>
+            <small>مساحة العمل</small>
+          </div>
+        </div>
+        <div class="nav-label">القائمة الرئيسية</div>
+        <nav class="side-nav" aria-label="أقسام لوحة التحكم">
+          <button class="active" data-view="overview">
+            <span data-icon="grid"></span>
+            نظرة عامة
+          </button>
+          <button data-view="projects">
+            <span data-icon="folder"></span>
+            المشاريع
+            <b id="project-count">3</b>
+          </button>
+          <button data-view="tasks">
+            <span data-icon="check-square"></span>
+            المهام
+            <b id="task-count">5</b>
+          </button>
+          <button data-view="reports">
+            <span data-icon="chart"></span>
+            التقارير
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="side-promo">
+            <span class="promo-icon" data-icon="sparkles"></span>
+            <strong>خطط تناسب فريقك</strong>
+            <p>اكتشف مزايا باقات مدار.</p>
+            <a href="index.html#plans">
+              عرض الباقات
+              <span>↖</span>
+            </a>
+          </div>
+          <a class="back-link" href="index.html">
+            <span data-icon="arrow-right"></span>
+            صفحة المنتج
+          </a>
+        </div>
+      </aside>
+      <button class="sidebar-overlay" aria-label="إغلاق القائمة" hidden></button>
+      <div class="main-area">
+        <header class="topbar">
+          <div class="top-start">
+            <button
+              class="icon-button mobile-menu"
+              aria-label="فتح القائمة"
+              aria-expanded="false"
+            >
+              <span data-icon="menu"></span>
+            </button>
+            <div class="breadcrumb">
+              <span>مساحة العمل</span>
+              <i>/</i>
+              <strong id="current-view">نظرة عامة</strong>
+            </div>
+          </div>
+          <div class="top-actions">
+            <label class="search-box">
+              <span data-icon="search"></span>
+              <input
+                id="search"
+                type="search"
+                placeholder="ابحث عن مهمة..."
+                aria-label="البحث عن مهمة"
+              />
+              <kbd>/</kbd>
+            </label>
+            <div class="popover-wrap">
+              <button
+                class="icon-button notification-button"
+                id="notifications"
+                aria-label="الإشعارات"
+                aria-expanded="false"
+              >
+                <span data-icon="bell"></span>
+                <i id="unread-dot"></i>
+              </button>
+              <div class="popover" id="notification-panel" hidden>
+                <div class="popover-title">
+                  <strong>الإشعارات</strong>
+                  <button id="read-all">تحديد كمقروء</button>
+                </div>
+                <div id="notification-list"></div>
+              </div>
+            </div>
+            <div class="popover-wrap">
+              <button class="profile-button" id="profile" aria-expanded="false">
+                <span class="avatar avatar-purple">أ</span>
+                <span class="profile-name">
+                  أحمد سالم
+                  <small>مدير الفريق</small>
+                </span>
+                <span data-icon="chevron-down"></span>
+              </button>
+              <div class="popover profile-panel" id="profile-panel" hidden>
+                <strong>أحمد سالم</strong>
+                <p>مدير فريق التصميم</p>
+                <button id="reset-demo">إعادة ضبط البيانات التجريبية</button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="content">
+          <section class="view-heading" id="view-heading" hidden>
+            <span class="overline">مساحة العمل</span>
+            <h1 id="view-title"></h1>
+            <p id="view-description"></p>
+          </section>
+          <section class="welcome" id="welcome">
+            <div class="welcome-art" aria-hidden="true">
+              <svg viewBox="0 0 420 220" fill="none">
+                <defs>
+                  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#e0d0ff" />
+                    <stop offset=".48" stop-color="#a17aff" />
+                    <stop offset="1" stop-color="#6042b1" />
+                  </linearGradient>
+                  <radialGradient id="orb">
+                    <stop stop-color="#e7d9ff" />
+                    <stop offset=".38" stop-color="#a67cff" />
+                    <stop offset="1" stop-color="#5433a4" />
+                  </radialGradient>
+                  <filter id="blur"><feGaussianBlur stdDeviation="12" /></filter>
+                </defs>
+                <ellipse
+                  cx="205"
+                  cy="113"
+                  rx="128"
+                  ry="57"
+                  fill="#9d64ff"
+                  opacity=".25"
+                  filter="url(#blur)"
+                />
+                <g stroke="url(#ring)" stroke-width="1.3">
+                  <ellipse
+                    cx="210"
+                    cy="110"
+                    rx="175"
+                    ry="58"
+                    transform="rotate(-20 210 110)"
+                    opacity=".35"
+                  />
+                  <ellipse
+                    cx="210"
+                    cy="110"
+                    rx="151"
+                    ry="50"
+                    transform="rotate(-20 210 110)"
+                    opacity=".55"
+                  />
+                  <ellipse
+                    cx="210"
+                    cy="110"
+                    rx="125"
+                    ry="42"
+                    transform="rotate(-20 210 110)"
+                    opacity=".8"
+                  />
+                  <ellipse
+                    cx="210"
+                    cy="110"
+                    rx="145"
+                    ry="48"
+                    transform="rotate(31 210 110)"
+                    opacity=".45"
+                  />
+                  <ellipse
+                    cx="210"
+                    cy="110"
+                    rx="112"
+                    ry="38"
+                    transform="rotate(31 210 110)"
+                    opacity=".8"
+                  />
+                </g>
+                <circle cx="210" cy="110" r="28" fill="url(#orb)" />
+                <circle cx="89" cy="139" r="5" fill="#d0baff" />
+                <circle cx="322" cy="62" r="4" fill="#d0baff" />
+                <path
+                  d="M342 124v15m-7-7h14M116 56v10m-5-5h10"
+                  stroke="#c8b2ff"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <div class="welcome-copy">
+              <div class="welcome-tag">
+                <span></span>
+                مساحة العمل نشطة
+              </div>
+              <h1>مرحباً أحمد، أهلاً بك في مدار</h1>
+              <p>إليك ملخص العمل وتقدم فريقك لهذا اليوم.</p>
+              <div class="date-line">
+                <span data-icon="calendar"></span>
+                <time id="today"></time>
+              </div>
+            </div>
+          </section>
+
+          <section class="metrics-section" id="metrics-section" aria-label="المؤشرات الرئيسية">
+            <div class="section-heading">
+              <div>
+                <span class="overline">الأداء</span>
+                <h2>المؤشرات الرئيسية</h2>
+              </div>
+            </div>
+            <div class="metric-grid" id="metric-grid"></div>
+          </section>
+
+          <div class="analytics-grid" id="analytics-grid">
+            <section class="panel chart-panel" id="chart-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="overline">التحليلات</span>
+                  <h2>نشاط الفريق</h2>
+                </div>
+                <select id="period" aria-label="فترة النشاط">
+                  <option value="7">آخر ٧ أيام</option>
+                  <option value="30">آخر ٣٠ يوماً</option>
+                  <option value="90">آخر ٩٠ يوماً</option>
+                </select>
+              </div>
+              <div class="chart-summary">
+                <strong id="activity-total">186</strong>
+                <span class="trend" id="chart-trend"></span>
+                <small>مهمة مكتملة</small>
+              </div>
+              <div class="chart-wrap" id="chart-wrap"></div>
+              <div class="chart-legend">
+                <span></span>
+                المهام المكتملة
+              </div>
+            </section>
+            <section class="panel projects-panel" id="projects-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="overline">المتابعة</span>
+                  <h2>تقدم المشاريع</h2>
+                </div>
+                <button class="text-button" id="all-projects" data-go="projects">
+                  عرض الكل
+                  <span>↖</span>
+                </button>
+                <button class="primary-button" id="add-project" hidden>
+                  <span data-icon="plus"></span>
+                  مشروع جديد
+                </button>
+              </div>
+              <div id="project-list" class="project-list"></div>
+            </section>
+          </div>
+
+          <section class="panel tasks-panel" id="tasks-panel">
+            <div class="panel-head task-head">
+              <div>
+                <span class="overline">التنفيذ</span>
+                <h2>المهام الأخيرة</h2>
+              </div>
+              <div class="task-actions">
+                <select id="task-filter" aria-label="تصفية المهام">
+                  <option value="all">كل الحالات</option>
+                  <option value="todo">قيد الانتظار</option>
+                  <option value="progress">قيد التنفيذ</option>
+                  <option value="done">مكتملة</option>
+                </select>
+                <button class="primary-button" id="add-task">
+                  <span data-icon="plus"></span>
+                  مهمة جديدة
+                </button>
+              </div>
+            </div>
+            <button class="project-filter" id="project-filter" hidden></button>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المهمة</th>
+                    <th>المشروع</th>
+                    <th>المسؤول</th>
+                    <th>الحالة</th>
+                    <th>الموعد</th>
+                    <th><span class="sr-only">إكمال</span></th>
+                  </tr>
+                </thead>
+                <tbody id="task-list"></tbody>
+              </table>
+            </div>
+            <p id="empty-tasks" class="empty" hidden>لا توجد مهام تطابق البحث أو التصفية.</p>
+          </section>
+
+          <div class="insights-grid" id="insights-grid">
+            <section class="panel activity-panel" id="activity-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="overline">السجل</span>
+                  <h2>آخر التحديثات</h2>
+                </div>
+              </div>
+              <div class="activity-list" id="activity-list"></div>
+            </section>
+            <section class="panel workload-panel" id="workload-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="overline">التوزيع</span>
+                  <h2>حالات المهام</h2>
+                </div>
+              </div>
+              <div class="workload-content">
+                <div
+                  class="donut"
+                  id="workload-donut"
+                  role="img"
+                  aria-label="توزيع حالات المهام"
+                >
+                  <div>
+                    <strong id="workload-total"></strong>
+                    <small>إجمالي المهام</small>
+                  </div>
+                </div>
+                <div class="workload-legend" id="workload-legend"></div>
+              </div>
+            </section>
+          </div>
+          <footer class="content-footer">
+            مدار
+            <span>·</span>
+            لوحة عمل تجريبية
+          </footer>
+        </main>
+      </div>
+    </div>
+    <dialog id="task-dialog">
+      <form id="task-form">
+        <div class="dialog-head">
+          <h2>إضافة مهمة</h2>
+          <button type="button" class="icon-button" id="close-dialog" aria-label="إغلاق">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <label>
+          اسم المهمة
+          <input id="task-title" required maxlength="80" placeholder="مثال، مراجعة التصميم" />
+        </label>
+        <label>
+          المشروع
+          <select id="task-project"></select>
+        </label>
+        <label>
+          تاريخ الاستحقاق
+          <input id="task-date" type="date" required />
+        </label>
+        <button class="primary-button" type="submit">
+          <span data-icon="plus"></span>
+          إضافة المهمة
+        </button>
+      </form>
+    </dialog>
+    <dialog id="project-dialog">
+      <form id="project-form">
+        <div class="dialog-head">
+          <h2>إضافة مشروع</h2>
+          <button type="button" class="icon-button" id="close-project" aria-label="إغلاق">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <label>
+          اسم المشروع
+          <input id="project-title" required maxlength="60" placeholder="مثال، تطبيق الهاتف" />
+        </label>
+        <label>
+          وصف مختصر
+          <input id="project-description" maxlength="70" placeholder="وصف المشروع" />
+        </label>
+        <button class="primary-button" type="submit">
+          <span data-icon="plus"></span>
+          إضافة المشروع
+        </button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>
