@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172c91"/><stop offset="1" stop-color="#5278ff"/></linearGradient>
+    <linearGradient id="face" x2="1" y2="1"><stop stop-color="#b5c9ff"/><stop offset=".5" stop-color="#6c92ff"/><stop offset="1" stop-color="#3859cf"/></linearGradient>
+    <linearGradient id="side" x2="1" y2="1"><stop stop-color="#5473ee"/><stop offset="1" stop-color="#1b2a8c"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h520v360H0z"/>
+  <g stroke="#a5bbff" opacity=".25" fill="none">
+    <path d="M0 270 260 130l260 140M0 300l260-140 260 140M0 330l260-140 260 140M0 360l260-140 260 140"/>
+    <path d="M45 0v360M95 0v360M145 0v360M195 0v360M245 0v360M295 0v360M345 0v360M395 0v360M445 0v360M495 0v360"/>
+  </g>
+  <g stroke="#afc2ff" stroke-width="1">
+    <path d="m93 208 55-28 42 21-55 29Z" fill="#d3dfff"/><path d="m93 208 42 22v70l-42-23Z" fill="url(#face)"/><path d="m135 230 55-29v70l-55 29Z" fill="url(#side)"/>
+    <path d="m167 138 55-28 42 21-55 29Z" fill="#d3dfff"/><path d="m167 138 42 22v99l-42-23Z" fill="url(#face)"/><path d="m209 160 55-29v99l-55 29Z" fill="url(#side)"/>
+    <path d="m241 76 55-28 42 21-55 29Z" fill="#d3dfff"/><path d="m241 76 42 22v119l-42-23Z" fill="url(#face)"/><path d="m283 98 55-29v119l-55 29Z" fill="url(#side)"/>
+    <path d="m315 127 55-28 42 21-55 29Z" fill="#d3dfff"/><path d="m315 127 42 22v96l-42-23Z" fill="url(#face)"/><path d="m357 149 55-29v96l-55 29Z" fill="url(#side)"/>
+  </g>
+  <text x="25" y="39" fill="#dbe5ff" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">SAFR</text>
+</svg>
